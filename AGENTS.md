@@ -83,10 +83,10 @@ When multiple approaches are valid, choose by: testability, readability (in 6 mo
 
 ## Project type detection
 - Determine project type from the project root directory name.
-- If it starts with `wg_`, it is a WEB GAME: apply "Godot" and "Web Games (wg_)". Web rules win on conflict.
+- If it starts with `wg-`, it is a WEB GAME: apply "Godot" and "Web Games (wg-)". Web rules win on conflict.
 - Otherwise, apply only "Godot".
 - Godot version: check `project.godot` (`config/features`) and use that version's APIs. Godot 4.x only.
-- PROGRESS.md entries in Godot projects also record the last brotli size (wg_ only).
+- PROGRESS.md entries in Godot projects also record the last brotli size (wg- only).
 
 ## Environment
 - The user edits scenes and play-tests in the Windows Godot editor.
@@ -170,7 +170,7 @@ Rules:
 - The user makes SFX in jsfxr/ChipTone as WAV. Convert: `ffmpeg -i in.wav -ac 1 -c:a libvorbis -q:a 3 out.ogg`.
 - Put results in the owning domain folder, or `assets/audio/` if game-wide.
 
-# Web Games (wg_)
+# Web Games (wg-)
 
 ## Targets
 - Primary portal: Poki. Fallback: CrazyGames. Code must work on both.
