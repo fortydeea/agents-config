@@ -214,6 +214,16 @@ Rules:
 3. Report brotli sizes, before/after wasm-opt: `brotli -c build/web/index.wasm | wc -c` and `brotli -c build/web/index.pck | wc -c`.
    Flag anything over budget, or any increase over 10% from the previous build.
 
+## Shared Godot Web export template
+
+For Godot **4.7.2** projects that use **2D Compatibility rendering**, prefer the shared minimal Web template for **single-threaded release exports**. Reuse the ZIP across projects; each project still exports its own game pack (`.pck`).
+
+- **Shared location:** `~/godot-templates/4.7.2/web-2d-minimal-release.zip`.
+- **Export preset:** In **Export → Web → Custom Template → Release**, select the ZIP using a path accessible to the Godot process. Turn **Thread Support** and **Extensions Support** off. Leave the debug template unchanged. Don't commit machine-specific absolute paths or the template ZIP.
+- **Compatibility:** This build has no 3D support and omits modules including navigation, multiplayer, and Theora video. Its fallback text renderer does not support bidirectional or complex-script shaping. If a game needs a removed feature, or uses a different Godot version, use the matching stock template or build a compatible custom one. Never overwrite the stock templates.
+- **Verification:** Smoke-test each game's release export in a browser at desktop and phone sizes. Check startup, first interaction, and console/WebGL errors. Measure that game's Brotli-compressed downloads against the **5 MB initial** and **8 MB total** budgets; don't assume another game's results apply.
+- **Rebuild reference:** The source profile is `docs/lava-dash.gdbuild` in the `wg-lava-dash` repo. It was built from Godot `4.7.2-stable` with Emscripten `4.0.11`.
+
 ## Browser check (Playwright)
 - Serve: `python3 -m http.server 8000 -d build/web` in the background.
 - Open http://localhost:8000, wait for the game to load, take a screenshot, read console errors, and click through the first screen.
