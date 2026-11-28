@@ -1,0 +1,5 @@
+{
+  "name": "goose-herdr-agent-state",
+  "version": "0.1.0",
+  "description": "Report goose lifecycle state (working/idle) to a Herdr pane"
+}
