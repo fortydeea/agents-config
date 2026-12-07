@@ -14,6 +14,13 @@
 - Never edit SPEC.md without asking; propose changes instead.
 - Record decisions in PROGRESS.md, not only in chat, so the next session sees them.
 
+## PROGRESS.md
+After every prompt, append a section to PROGRESS.md in the project root, even if you took no actions:
+### <date time> — <one-line summary of the prompt>
+- What was asked
+- What you did (or "No changes; answered question")
+- Open items / next step
+
 ## Philosophy
 - **Incremental progress over big bangs** — small changes that compile and pass tests.
 - **Learn from existing code** — find 3 similar features, follow their patterns, libraries, and test style. Verify; don't assume.
